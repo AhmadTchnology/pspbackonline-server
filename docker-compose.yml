@@ -1,53 +1,14 @@
-# docker-compose.yml for PSPBackOnline / pspkit-usbnetd
-# -----------------------------------------------------
-# Use this with Coolify's "Docker Compose Empty" deployment method.
-# Requires USB device passthrough configuration.
-#
-# See readme.md for prerequisites and USB passthrough instructions.
-# -----------------------------------------------------
-
-version: "3.8"
-
 services:
   psp-usbnet:
     build: .
-    container_name: psp-usbnet
-    # User configuration - adjust as needed
-    # user: "1000:1000"  # uncomment if using host user mapping
-    
-    # --- USB DEVICE PASSTHROUGH (REQUIRED) ---
-    # YOU MUST CONFIGURE ONE OF THESE for the PSP to connect:
-    
-    # Option 1: Full USB bus access (less secure, simpler)
-    # privileged: true
-    
-    # Option 2: Specific USB device (safer)
-    # devices:
-    #   - /dev/bus/usb:/dev/bus/usb
-    
-    # Option 3: Specific device by devpath (safest)
-    # devices:
-    #   - /dev/bus/usb/001/002:/dev/bus/usb/001/002
-    
-    # Option 4: Using device cgroup rules (modern Docker)
-    # device-cgroup-rule: 'c 188:* rmw'  # 188 = usb major number
-    # -v /run/udev:/run/udev:ro
-    
-    # --- Networking ---
-    # The daemon shares host internet with PSP
-    # Typically runs without exposed ports (headless operation)
-    # Network mode: host (if using privileged)
-    # network_mode: host
-    
-    # --- Environment (optional) ---
-    # Add any environment variables here if needed
-    # environment:
-    #   - PSP_DNS=8.8.8.8
-    
-    # --- Volumes (optional) ---
-    # Mount config directory if needed
-    # volumes:
-    #   - ~/.config/pspkit:/home/pspuser/.config
-    
-    # --- Restart policy ---
     restart: unless-stopped
+    # Reliable USB replug detection; DNS and internet come straight from the host.
+    network_mode: host
+    # The whole USB bus, live, so the PSP is still found after being replugged.
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    # 189 is the Linux major number for USB devices.
+    device_cgroup_rules:
+      - "c 189:* rmw"
+    healthcheck:
+      disable: true
