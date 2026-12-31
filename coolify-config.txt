@@ -21,9 +21,9 @@ dockerfile_path: "Dockerfile"  # Relative to repository root
 
 # Port Configuration
 # Note: pspkit-usbnetd is a headless daemon - no ports exposed
-# Coolify requires a port value for Docker builds - using 8080 as default
+# Coolify requires a port value for Docker builds - using 2006 as default
 # This port is NOT used for actual functionality - it's for Coolify's internal tracking
-ports_exposes: "8080"
+ports_exposes: "2006"
 
 # Environment Variables (optional - pspkit-usbnetd doesn't require them)
 # Uncomment and modify if needed:
