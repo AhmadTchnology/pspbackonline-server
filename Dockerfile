@@ -24,6 +24,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install required dependencies
 RUN apt-get update && apt-get install -y \
     ca-certificates \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # =============================================================================
